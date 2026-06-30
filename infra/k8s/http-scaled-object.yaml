@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: angry-darwin-655c8e37e4-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-cb92a3-coll-b6f98576639846a89cd3dc8c6c22c87f/ # e.g. /infallible-naveen-... angry-darwin-655c8e37e4/
+  scaleTargetRef:
+    name: angry-darwin-655c8e37e4-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: angry-darwin-655c8e37e4-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
